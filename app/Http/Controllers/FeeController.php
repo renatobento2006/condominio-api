@@ -74,9 +74,7 @@ class FeeController extends Controller
      */
     public function pay(PayFeeRequest $request, Fee $fee)
     {
-        // Só o dono do apartamento desta quota (ou um admin) pode pagar -> 403
-        $this->authorize('pay', $fee);
-
+        // A permissão (403) já foi verificada no PayFeeRequest, antes da validação
         if ($fee->status === 'paid') {
             return response()->json([
                 'status' => 'error',

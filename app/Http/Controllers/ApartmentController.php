@@ -26,7 +26,7 @@ class ApartmentController extends Controller
         $apartments = Apartment::with(['user', 'fees'])
             ->when(! $user->isAdmin(), fn ($query) => $query->where('user_id', $user->id))
             ->orderBy('floor')
-            ->orderBy('door_number')
+            ->orderBy('id') // ordem do prédio: Esq antes de Dto (por texto, "Dto" vinha primeiro)
             ->get();
 
         return ApartmentResource::collection($apartments);

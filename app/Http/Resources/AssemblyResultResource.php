@@ -16,6 +16,7 @@ class AssemblyResultResource extends JsonResource
             'status' => $this['status'],
             'quorum_validation' => $this['quorum_validation'],
             'results' => $this['results'],
+            'fractions' => $this['fractions'],
         ];
     }
 }

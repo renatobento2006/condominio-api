@@ -33,7 +33,7 @@ return [
     // Nomes dos campos como aparecem nas mensagens (em vez de "door_number", etc.)
     'attributes' => [
         'amount_paid' => 'valor pago',
-        'apartment_id' => 'apartamento',
+        'apartment_id' => 'fração',
         'date' => 'data',
         'description' => 'descrição',
         'door_number' => 'número da porta',

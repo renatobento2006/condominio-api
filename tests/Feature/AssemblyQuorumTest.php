@@ -38,6 +38,11 @@ class AssemblyQuorumTest extends TestCase
 
         $this->assertFalse($data['quorum_validation']['quorum_achieved']);
 
+        // Lista de frações: todas aparecem, só as duas primeiras votaram (sem o sentido do voto)
+        $this->assertCount(5, $data['fractions']);
+        $this->assertSame([true, true, false, false, false], array_column($data['fractions'], 'voted'));
+        $this->assertArrayNotHasKey('vote', $data['fractions'][0]);
+
         // Add another vote to reach quorum
         Vote::create(['assembly_id' => $assembly->id, 'apartment_id' => $apartments[2]->id, 'vote' => 'favor']);
 

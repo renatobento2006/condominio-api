@@ -19,4 +19,22 @@ class StoreAssemblyRequest extends FormRequest
             'date' => 'required|date|after_or_equal:today',
         ];
     }
+
+    // Nomes dos campos nas mensagens de erro, iguais aos rótulos do formulário no React
+    public function attributes(): array
+    {
+        return [
+            'title' => 'título',
+            'description' => 'ordem de trabalhos',
+            'date' => 'data',
+        ];
+    }
+
+    // A mensagem por omissão diria "posterior a today"
+    public function messages(): array
+    {
+        return [
+            'date.after_or_equal' => 'A data da assembleia não pode ser no passado.',
+        ];
+    }
 }

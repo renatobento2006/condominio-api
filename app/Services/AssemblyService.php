@@ -55,6 +55,19 @@ class AssemblyService
             ->pluck('total', 'vote')
             ->toArray();
 
+        // Frações e se já votaram (sem dizer o sentido do voto nem o nome do dono):
+        // é a lista de presenças da assembleia, usada no React para desenhar a fachada.
+        $votedIds = $assembly->votes()->pluck('apartment_id')->all();
+        $fractions = Apartment::orderBy('floor')->orderBy('id')->get()
+            ->map(fn (Apartment $apartment) => [
+                'id' => $apartment->id,
+                'door_number' => $apartment->door_number,
+                'floor' => $apartment->floor,
+                'voted' => in_array($apartment->id, $votedIds),
+            ])
+            ->values()
+            ->all();
+
         return [
             'assembly_id' => $assembly->id,
             'assembly_title' => $assembly->title,
@@ -73,6 +86,7 @@ class AssemblyService
                 'contra' => $tallies['contra'] ?? 0,
                 'abstencao' => $tallies['abstencao'] ?? 0,
             ],
+            'fractions' => $fractions,
         ];
     }
 

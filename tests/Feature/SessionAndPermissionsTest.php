@@ -93,7 +93,23 @@ class SessionAndPermissionsTest extends TestCase
 
         $this->postJson('/api/assemblies', ['title' => '', 'date' => '2020-01-01'])
             ->assertStatus(422)
-            ->assertJsonValidationErrors(['title', 'description', 'date']);
+            ->assertJsonValidationErrors(['title', 'description', 'date'])
+            ->assertJsonPath('errors.date.0', 'A data da assembleia não pode ser no passado.');
+    }
+
+    public function test_aceita_a_data_no_formato_do_input_datetime_local(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+
+        // O <input type="datetime-local"> do React envia "2027-02-10T19:00"
+        $quando = now()->addMonth(); // um só now(): evita falhar se o minuto mudar a meio do teste
+        $data = $quando->format('Y-m-d\TH:i');
+
+        $this->postJson('/api/assemblies', [
+            'title' => 'Pintura da escada',
+            'description' => "1. Orçamentos.\n2. Votação.",
+            'date' => $data,
+        ])->assertCreated()->assertJsonPath('data.date', $quando->format('Y-m-d H:i:00'));
     }
 
     public function test_admin_convoca_assembleia(): void

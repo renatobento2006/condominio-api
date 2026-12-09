@@ -19,4 +19,6 @@ php artisan migrate:fresh --seed --force
 php artisan config:cache
 
 # O Render indica a porta na variável PORT
-exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}"
+# --no-reload permite usar vários processos (PHP_CLI_SERVER_WORKERS): um pedido
+# lento deixa de bloquear os outros
+exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}" --no-reload

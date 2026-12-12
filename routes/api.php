@@ -31,7 +31,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/assemblies/{assembly}/votes', [AssemblyController::class, 'vote'])->name('assemblies.vote');
     Route::get('/assemblies/{assembly}/results', [AssemblyController::class, 'results'])->name('assemblies.results');
 
-    // Ocorrências (o proprietário só pode registar no seu apartamento)
+    // Ocorrências (o proprietário só vê e só regista as dos seus apartamentos)
+    Route::get('/incidents', [IncidentController::class, 'index'])->name('incidents.index');
     Route::post('/incidents', [IncidentController::class, 'store'])->name('incidents.store');
 
     // Só administradores -> 403 para proprietários (middleware EnsureUserHasRole)
@@ -42,5 +43,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/fees/pending', [FeeController::class, 'pending'])->name('fees.pending');
         Route::post('/assemblies', [AssemblyController::class, 'store'])->name('assemblies.store');
         Route::post('/assemblies/{assembly}/close', [AssemblyController::class, 'close'])->name('assemblies.close');
+        Route::patch('/incidents/{incident}', [IncidentController::class, 'update'])->name('incidents.update');
     });
 });

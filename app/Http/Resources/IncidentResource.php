@@ -11,6 +11,7 @@ class IncidentResource extends JsonResource
         return [
             'id' => $this->id,
             'apartment_id' => $this->apartment_id,
+            'door_number' => $this->whenLoaded('apartment', fn () => $this->apartment->door_number),
             'title' => $this->title,
             'description' => $this->description,
             'status' => $this->status,
